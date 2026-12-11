@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redis-sentinel-quorum-validator"
+version = "1.0.0"
+description = "Deterministic Redis Sentinel quorum, failover epoch, fencing and bounded-memory validator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["redis_sentinel_quorum_validator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

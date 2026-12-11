@@ -1,0 +1,26 @@
+{
+  "project": "redis-sentinel-quorum-validator",
+  "description": "Tiny caps that force overflow in all four required state classes.",
+  "required_resources": [
+    "sentinel_state",
+    "replication_offsets",
+    "client_mappings",
+    "pending_requests",
+    "sentinel_state_bytes",
+    "replication_offsets_bytes",
+    "client_mappings_bytes",
+    "pending_requests_bytes"
+  ],
+  "count_limits": {
+    "sentinel_state": 2,
+    "replication_offsets": 2,
+    "client_mappings": 3,
+    "pending_requests": 2
+  },
+  "byte_limits": {
+    "sentinel_state_bytes": 96,
+    "replication_offsets_bytes": 96,
+    "client_mappings_bytes": 96,
+    "pending_requests_bytes": 96
+  }
+}

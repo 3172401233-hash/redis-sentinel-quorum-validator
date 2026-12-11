@@ -1,0 +1,73 @@
+{
+  "project": "redis-sentinel-quorum-validator",
+  "cluster_id": "order",
+  "seed": 81978,
+  "limits": {
+    "sentinel_state": {"max_entries": 512, "max_bytes": 262144},
+    "offset_records": {"max_entries": 256, "max_bytes": 131072},
+    "client_mappings": {"max_entries": 256, "max_bytes": 262144},
+    "pending_requests": {"max_entries": 128, "max_bytes": 65536},
+    "tracking_sessions": {"max_entries": 256, "max_bytes": 262144},
+    "tracking_keys": {"max_entries": 4096, "max_bytes": 262144},
+    "idempotency_records": {"max_entries": 2048, "max_bytes": 524288},
+    "replication_log": {"max_depth": 4096, "max_bytes": 1048576}
+  },
+  "slo": {
+    "failover_deadline_ms": 3000,
+    "client_rebind_deadline_ms": 5000,
+    "confirmed_write_loss_limit": 0
+  },
+  "timing": {
+    "stable_write_ms": 900,
+    "stable_ack_ms": 920,
+    "stale_sdown_observed_ms": 400,
+    "stale_sdown_expires_ms": 800,
+    "failure_ms": 1000,
+    "probe_timeout_ms": 1020,
+    "sdown_ms": 1520,
+    "odown_ms": 1600,
+    "decision_ms": 1700,
+    "fence_sent_ms": 1700,
+    "old_recovery_ms": 1900,
+    "fence_delivered_ms": 1920,
+    "log_export_ms": 2000,
+    "reconcile_ms": 2200,
+    "promote_ms": 2600,
+    "duplicate_promotion_ms": 2800,
+    "publish_ms": 2700,
+    "answers_ms": 2900,
+    "old_retry_ms": 3100,
+    "critical_rebind_ms": 3400,
+    "new_retry_ms": 3500,
+    "converge_start_ms": 3600,
+    "converge_step_ms": 60,
+    "post_write_start_ms": 4000,
+    "post_write_step_ms": 40,
+    "lag_catchup_ms": 5200,
+    "old_rejoin_ms": 5400,
+    "slow_client_rebind_ms": 5800,
+    "catchup_end_ms": 5900,
+    "end_ms": 6000
+  },
+  "topology": {
+    "old_master": {"id": "old-master-a", "address": "10.0.0.1:6379", "offset": 1000},
+    "new_master": {"id": "replica-new-b", "address": "10.0.0.2:6379", "offset": 1000},
+    "lag_replica": {"id": "replica-lag-c", "address": "10.0.0.3:6379", "offset": 998},
+    "sentinels": [
+      {"id": "sentinel-1", "address": "10.0.0.11:26379", "config_epoch": 3},
+      {"id": "sentinel-2", "address": "10.0.0.12:26379", "config_epoch": 4},
+      {"id": "sentinel-3", "address": "10.0.0.13:26379", "config_epoch": 5}
+    ],
+    "quorum": 2
+  },
+  "critical_write": {
+    "request_id": "req-redis-81978",
+    "client_id": "client-81978",
+    "key": "order:81978",
+    "value": "{\"order_id\":\"81978\",\"status\":\"confirmed\",\"amount\":81978}",
+    "original_offset": 1001
+  },
+  "clients": {"count": 32, "critical_client_id": "client-81978"},
+  "post_failover_writes": 20,
+  "billing": {"requests": 180, "writes": 45, "reads": 135, "seed": 80332}
+}
